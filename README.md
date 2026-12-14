@@ -17,22 +17,36 @@ A modern, Arabic-first (RTL) restaurant website with a digital menu, table reser
 
 | Layer    | Technology                     | Hosting       |
 |----------|--------------------------------|---------------|
-| Frontend | React · Vite · Tailwind CSS    | Vercel        |
+| Frontend | React · TypeScript · Vite · Tailwind CSS | Vercel        |
 | Backend  | Node.js · Express              | Render        |
 | Database | MongoDB                        | MongoDB Atlas |
 
 ## Project Structure
 
 ```
-client/   # React frontend
-server/   # Express API
+client/                    # React frontend (Vite + TypeScript + Tailwind)
+├── public/images/         # WebP images (dishes, hero, interior)
+├── scripts/               # fetch-images.mjs: downloads free photos as WebP
+└── src/
+    ├── components/        # UI split by feature: layout, ui, home, menu, reservation
+    ├── data/              # Static menu, categories, reviews, restaurant info
+    ├── hooks/             # Custom React hooks
+    ├── layouts/           # MainLayout (navbar + footer)
+    ├── pages/             # Home, Menu, Contact, Reservation, 404
+    ├── types/             # Shared TypeScript types
+    ├── utils/             # Formatting and form validation
+    └── routes.tsx         # React Router config
+server/                    # Express API (coming soon)
 ```
 
 ## Getting Started
 
 ```bash
 # Frontend
-cd client && npm install && npm run dev
+cd client && npm install
+npm run images   # optional: download dish/hero photos (WebP)
+npm run dev      # http://localhost:5173
+npm test         # unit tests (Vitest + Testing Library)
 
 # Backend
 cd server && npm install && npm run dev
@@ -47,9 +61,10 @@ PORT=5000
 
 ## Roadmap
 
-- [ ] Home page
-- [ ] Menu with categories and filters
-- [ ] Reservation form + API
-- [ ] Contact page
-- [ ] Google Reviews QR
+- [x] Home page
+- [x] Menu with categories and filters
+- [x] Reservation form (frontend)
+- [ ] Reservation API
+- [x] Contact page
+- [x] Google Reviews QR
 - [ ] Deploy (Vercel + Render)
