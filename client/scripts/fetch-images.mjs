@@ -14,9 +14,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'imag
 const force = process.argv.includes('--force')
 
 // [output path, Unsplash photo id, width]
+// hero.webp and interior.webp are custom photos of the restaurant (not downloaded).
 const images = [
-  ['hero.webp', 'photo-1517248135467-4c7edcad34c4', 1600],
-  ['interior.webp', 'photo-1555396273-367ea4eb4db5', 1000],
   ['dishes/harira.webp', 'photo-1547592166-23ac45744acd', 800],
   ['dishes/briouats.webp', 'photo-1601050690597-df0568f70950', 800],
   ['dishes/chicken-tagine.webp', 'photo-1541518763669-27fef04b14ea', 800],

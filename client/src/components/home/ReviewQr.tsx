@@ -13,7 +13,7 @@ export default function ReviewQr() {
         className="mt-5 rounded-2xl bg-white p-3"
         aria-label="فتح صفحة التقييم على Google"
       >
-        <QRCodeSVG value={restaurant.googleReviewUrl} size={148} fgColor="#7c2d12" />
+        <QRCodeSVG value={restaurant.googleReviewUrl} size={148} fgColor="#3f4f22" />
       </a>
     </div>
   )

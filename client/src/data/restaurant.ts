@@ -22,5 +22,17 @@ export const openingHours: OpeningHour[] = [
   { days: 'السبت - الأحد', hours: '12:00 - 23:30' },
 ]
 
-// Reservation slots offered in the booking form (24h format).
-export const reservationHours = { open: '12:00', close: '23:00' }
+// Placeholder highlights shown on the home page: replace with real numbers.
+export const stats = [
+  { value: '+10K', label: 'زبون سعيد' },
+  { value: '4.9', label: 'متوسط التقييم' },
+  { value: '+15', label: 'طبق مميز' },
+  { value: '+10', label: 'سنوات خبرة' },
+]
+
+export const features = [
+  { icon: 'chef', title: 'طهاة محترفون', text: 'وصفات أصيلة بأيدٍ خبيرة' },
+  { icon: 'leaf', title: 'مكونات طازجة', text: 'من السوق المحلي يومياً' },
+  { icon: 'home', title: 'أجواء دافئة', text: 'مكان مريح للعائلة' },
+  { icon: 'sparkle', title: 'خدمة مميزة', text: 'استقبال بابتسامة دائماً' },
+] as const

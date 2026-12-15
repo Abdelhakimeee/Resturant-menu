@@ -1,12 +1,13 @@
 import { reviews } from '../../data/reviews'
 import Container from '../ui/Container'
+import Icon from '../ui/Icon'
 import SectionTitle from '../ui/SectionTitle'
 import OpeningHours from './OpeningHours'
 import ReviewQr from './ReviewQr'
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <p className="text-saffron" aria-label={`${rating} من 5`}>
+    <p className="text-rattan" aria-label={`${rating} من 5`}>
       {'★'.repeat(rating)}
       <span className="text-stone-300">{'★'.repeat(5 - rating)}</span>
     </p>
@@ -15,15 +16,23 @@ function Stars({ rating }: { rating: number }) {
 
 export default function Reviews() {
   return (
-    <section className="py-14 sm:py-20">
+    <section className="py-16 sm:py-24">
       <Container>
-        <SectionTitle title="آراء زبائننا" />
+        <SectionTitle eyebrow="آراء الزبائن" title="ماذا يقول ضيوفنا" />
         <div className="grid gap-6 md:grid-cols-3">
           {reviews.map((review) => (
-            <figure key={review.id} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-brand-100">
-              <Stars rating={review.rating} />
-              <blockquote className="mt-3 leading-relaxed text-stone-700">«{review.comment}»</blockquote>
-              <figcaption className="mt-4 font-bold text-brand-700">{review.author}</figcaption>
+            <figure key={review.id} className="relative rounded-3xl bg-white p-7 shadow-sm ring-1 ring-brand-100">
+              <Icon name="quote" className="absolute top-6 end-6 h-8 w-8 text-brand-100" />
+              <div className="flex items-center gap-3">
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-600 text-lg font-bold text-white">
+                  {review.author.charAt(0)}
+                </span>
+                <div>
+                  <figcaption className="font-bold text-ink">{review.author}</figcaption>
+                  <Stars rating={review.rating} />
+                </div>
+              </div>
+              <blockquote className="mt-4 leading-relaxed text-stone-700">«{review.comment}»</blockquote>
             </figure>
           ))}
         </div>

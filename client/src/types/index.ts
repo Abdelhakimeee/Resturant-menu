@@ -3,6 +3,7 @@ export type CategoryId = 'starters' | 'mains' | 'desserts' | 'drinks'
 export interface Category {
   id: CategoryId
   name: string
+  icon: string
 }
 
 export interface MenuItem {
@@ -27,10 +28,21 @@ export interface Review {
   comment: string
 }
 
-export interface ReservationData {
-  name: string
+export interface ReviewFormData {
+  rating: number
+  comment: string
   phone: string
-  date: string
-  time: string
-  guests: number
+  email: string
 }
+
+export interface DiscountCode {
+  code: string
+  percent: number
+  phone: string
+  email: string
+  createdAt: string
+  expiresAt: string
+  usedAt: string | null
+}
+
+export type CodeStatus = 'valid' | 'used' | 'expired' | 'not_found'

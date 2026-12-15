@@ -1,10 +1,11 @@
 import type { RouteObject } from 'react-router'
 import MainLayout from './layouts/MainLayout'
+import AdminPage from './pages/AdminPage'
 import ContactPage from './pages/ContactPage'
 import HomePage from './pages/HomePage'
 import MenuPage from './pages/MenuPage'
 import NotFoundPage from './pages/NotFoundPage'
-import ReservationPage from './pages/ReservationPage'
+import ReviewPage from './pages/ReviewPage'
 
 export const routes: RouteObject[] = [
   {
@@ -14,7 +15,8 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: 'menu', element: <MenuPage /> },
       { path: 'contact', element: <ContactPage /> },
-      { path: 'reservation', element: <ReservationPage /> },
+      { path: 'review', element: <ReviewPage /> },
+      { path: 'admin', element: <AdminPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

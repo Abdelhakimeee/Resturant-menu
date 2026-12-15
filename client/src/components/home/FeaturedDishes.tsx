@@ -6,15 +6,15 @@ import SectionTitle from '../ui/SectionTitle'
 
 export default function FeaturedDishes() {
   return (
-    <section className="bg-white py-14 sm:py-20">
+    <section className="bg-white py-16 sm:py-24">
       <Container>
-        <SectionTitle title="أبرز أطباقنا" subtitle="اختيارات الشيف التي يطلبها زبائننا أكثر." />
+        <SectionTitle eyebrow="اختيارات الشيف" title="أطباقنا المميزة" subtitle="الأطباق التي يطلبها زبائننا أكثر." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredItems.map((item) => (
             <MenuItemCard key={item.id} item={item} />
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-12 text-center">
           <ButtonLink to="/menu" variant="outline">
             المنيو الكامل
           </ButtonLink>

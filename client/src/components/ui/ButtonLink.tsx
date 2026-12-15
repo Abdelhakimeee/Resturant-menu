@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
-type Variant = 'primary' | 'outline' | 'light'
+type Variant = 'primary' | 'gold' | 'outline' | 'light' | 'glass'
 
 const variants: Record<Variant, string> = {
   primary: 'bg-brand-600 text-white hover:bg-brand-700',
+  gold: 'bg-rattan text-white shadow-lg shadow-rattan/30 hover:brightness-110',
   outline: 'border-2 border-brand-600 text-brand-600 hover:bg-brand-600 hover:text-white',
-  light: 'bg-white/95 text-brand-700 hover:bg-white',
+  light: 'bg-white text-brand-700 hover:bg-brand-50',
+  glass: 'bg-white/10 text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20',
 }
 
 interface ButtonLinkProps {
@@ -14,15 +16,13 @@ interface ButtonLinkProps {
   children: ReactNode
   variant?: Variant
   className?: string
-  onClick?: () => void
 }
 
-export default function ButtonLink({ to, children, variant = 'primary', className = '', onClick }: ButtonLinkProps) {
+export default function ButtonLink({ to, children, variant = 'primary', className = '' }: ButtonLinkProps) {
   return (
     <Link
       to={to}
-      onClick={onClick}
-      className={`inline-flex items-center justify-center rounded-full px-6 py-3 font-bold transition-colors ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-bold transition ${variants[variant]} ${className}`}
     >
       {children}
     </Link>

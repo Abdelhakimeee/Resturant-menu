@@ -1,26 +1,44 @@
+import type { ReactNode } from 'react'
 import Container from '../components/ui/Container'
+import Icon from '../components/ui/Icon'
 import PageHeader from '../components/ui/PageHeader'
+import WhatsAppIcon from '../components/ui/WhatsAppIcon'
 import { restaurant } from '../data/restaurant'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
-const contactItems = [
-  { icon: '📍', label: 'العنوان', value: restaurant.address },
+interface ContactItem {
+  icon: ReactNode
+  iconClass: string
+  label: string
+  value: string
+  href?: string
+  ltr?: boolean
+  external?: boolean
+}
+
+const brandIcon = 'bg-brand-50 text-rattan'
+
+const contactItems: ContactItem[] = [
+  { icon: <Icon name="pin" className="h-6 w-6" />, iconClass: brandIcon, label: 'العنوان', value: restaurant.address },
   {
-    icon: '📞',
+    icon: <Icon name="phone" className="h-6 w-6" />,
+    iconClass: brandIcon,
     label: 'الهاتف',
     value: restaurant.phoneDisplay,
     href: `tel:${restaurant.phone}`,
     ltr: true,
   },
   {
-    icon: '💬',
+    icon: <WhatsAppIcon className="h-6 w-6" />,
+    iconClass: 'bg-whatsapp text-white',
     label: 'واتساب',
     value: 'راسلنا على واتساب',
     href: `https://wa.me/${restaurant.whatsapp}`,
     external: true,
   },
   {
-    icon: '✉️',
+    icon: <Icon name="mail" className="h-6 w-6" />,
+    iconClass: brandIcon,
     label: 'البريد الإلكتروني',
     value: restaurant.email,
     href: `mailto:${restaurant.email}`,
@@ -38,9 +56,7 @@ export default function ContactPage() {
         <ul className="space-y-4 lg:col-span-2">
           {contactItems.map((item) => (
             <li key={item.label} className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-brand-100">
-              <span className="text-2xl" aria-hidden="true">
-                {item.icon}
-              </span>
+              <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${item.iconClass}`}>{item.icon}</span>
               <div>
                 <p className="text-sm text-stone-500">{item.label}</p>
                 {item.href ? (

@@ -16,7 +16,7 @@ export default function SmartImage({ alt, className = '', ...props }: SmartImage
       <div
         role="img"
         aria-label={alt}
-        className={`flex items-center justify-center bg-gradient-to-br from-brand-100 to-saffron/40 text-4xl ${className}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-brand-100 to-rattan/40 text-4xl ${className}`}
       >
         <span aria-hidden="true">🍽️</span>
       </div>

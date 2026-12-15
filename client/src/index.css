@@ -3,14 +3,18 @@
 @theme {
   --font-sans: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand-50: #fff7ed;
-  --color-brand-100: #ffedd5;
-  --color-brand-500: #c2410c;
-  --color-brand-600: #9a3412;
-  --color-brand-700: #7c2d12;
-  --color-saffron: #f59e0b;
+  /* Cream + olive palette, with rattan gold and terracotta accents (from the hero photo) */
+  --color-brand-50: #faf6ee;
+  --color-brand-100: #efeadb;
+  --color-brand-500: #6b7d3a;
+  --color-brand-600: #556b2f;
+  --color-brand-700: #3f4f22;
+  --color-rattan: #c9963f;
+  --color-terracotta: #c2603a;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #128c4b;
   --color-mint: #166534;
-  --color-ink: #1c1917;
+  --color-ink: #1f2117;
 }
 
 @layer base {
@@ -23,6 +27,6 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-saffron;
+    @apply outline-2 outline-offset-2 outline-rattan;
   }
 }
