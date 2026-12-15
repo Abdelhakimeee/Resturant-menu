@@ -1,31 +1,41 @@
 import { useState } from 'react'
+import { ApiError } from '../api/client'
+import { submitReview } from '../api/reviews'
 import DiscountResult from '../components/review/DiscountResult'
 import ReviewForm from '../components/review/ReviewForm'
 import Container from '../components/ui/Container'
 import PageHeader from '../components/ui/PageHeader'
 import { discountConfig } from '../data/discount'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { createDiscount, DuplicateDiscountError } from '../services/discountService'
-import type { DiscountCode, ReviewFormData } from '../types'
+import type { IssuedDiscount, ReviewFormData } from '../types'
+
+function errorMessage(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.code === 'DUPLICATE_CUSTOMER') return 'حصلت سابقاً على كود خصم بهذا الرقم أو البريد الإلكتروني.'
+    if (error.code === 'RATE_LIMITED') return 'محاولات كثيرة، المرجو المحاولة بعد قليل.'
+    if (error.code === 'VALIDATION_ERROR') return 'بعض المعلومات غير صحيحة، المرجو التحقق منها.'
+    if (error.code === 'NETWORK_ERROR') return 'تعذّر الاتصال بالخادم، تحقق من الإنترنت وحاول مجدداً.'
+  }
+  return 'حدث خطأ، المرجو المحاولة مرة أخرى.'
+}
 
 // Reached from the QR code on each table (not linked in the navbar).
 export default function ReviewPage() {
   useDocumentTitle('قيّم تجربتك')
-  const [result, setResult] = useState<{ discount: DiscountCode; rating: number } | null>(null)
+  const [result, setResult] = useState<{ discount: IssuedDiscount; rating: number } | null>(null)
   const [submitError, setSubmitError] = useState<string>()
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (data: ReviewFormData) => {
+  const handleSubmit = async (data: ReviewFormData) => {
+    setSubmitting(true)
+    setSubmitError(undefined)
     try {
-      // TODO: send the review to the API once the backend exists.
-      const discount = createDiscount(data)
-      setSubmitError(undefined)
+      const discount = await submitReview(data)
       setResult({ discount, rating: data.rating })
     } catch (error) {
-      setSubmitError(
-        error instanceof DuplicateDiscountError
-          ? 'حصلت سابقاً على كود خصم بهذا الرقم أو البريد الإلكتروني.'
-          : 'حدث خطأ، المرجو المحاولة مرة أخرى.',
-      )
+      setSubmitError(errorMessage(error))
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -40,7 +50,7 @@ export default function ReviewPage() {
           {result ? (
             <DiscountResult discount={result.discount} rating={result.rating} />
           ) : (
-            <ReviewForm onSubmit={handleSubmit} submitError={submitError} />
+            <ReviewForm onSubmit={handleSubmit} submitError={submitError} submitting={submitting} />
           )}
         </div>
       </Container>

@@ -6,6 +6,10 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // In development, forward API calls to the Express server (server/).
+  server: {
+    proxy: { '/api': 'http://localhost:5000' },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

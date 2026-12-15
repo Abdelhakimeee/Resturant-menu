@@ -1,4 +1,6 @@
+import { discountConfig } from '../../data/discount'
 import { reviews } from '../../data/reviews'
+import ButtonLink from '../ui/ButtonLink'
 import Container from '../ui/Container'
 import Icon from '../ui/Icon'
 import SectionTitle from '../ui/SectionTitle'
@@ -35,6 +37,13 @@ export default function Reviews() {
               <blockquote className="mt-4 leading-relaxed text-stone-700">«{review.comment}»</blockquote>
             </figure>
           ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <ButtonLink to="/review" variant="gold" className="px-6 py-2.5 text-sm">
+            <span aria-hidden="true">★</span>
+            قيّم تجربتك واربح {discountConfig.percent}%
+          </ButtonLink>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">

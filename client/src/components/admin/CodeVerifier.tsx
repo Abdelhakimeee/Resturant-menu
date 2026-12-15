@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { findDiscount, getCodeStatus, redeemDiscount } from '../../services/discountService'
-import type { CodeStatus, DiscountCode } from '../../types'
+import { ApiError } from '../../api/client'
+import { getDiscount, redeemDiscount } from '../../api/discounts'
+import type { CodeStatus, StaffDiscount } from '../../types'
 import { formatDate } from '../../utils/formatDate'
 import { inputClass } from '../ui/formStyles'
 
@@ -11,27 +12,68 @@ const statusStyles: Record<CodeStatus, { label: string; className: string }> = {
   not_found: { label: '❓ الكود غير موجود', className: 'bg-stone-100 text-stone-700' },
 }
 
-export default function CodeVerifier() {
+/** Maps API errors to a status shown to staff; rethrows anything else. */
+function statusFromError(error: unknown): CodeStatus {
+  if (error instanceof ApiError) {
+    if (error.status === 404 || error.status === 400) return 'not_found'
+    if (error.code === 'CODE_USED') return 'used'
+    if (error.code === 'CODE_EXPIRED') return 'expired'
+  }
+  throw error
+}
+
+interface CodeVerifierProps {
+  onUnauthorized: () => void
+}
+
+export default function CodeVerifier({ onUnauthorized }: CodeVerifierProps) {
   const [code, setCode] = useState('')
-  const [entry, setEntry] = useState<DiscountCode>()
+  const [entry, setEntry] = useState<StaffDiscount>()
   const [status, setStatus] = useState<CodeStatus>()
   const [redeemed, setRedeemed] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string>()
+
+  const run = async (action: () => Promise<void>) => {
+    setLoading(true)
+    setError(undefined)
+    try {
+      await action()
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) return onUnauthorized()
+      setError('تعذّر الاتصال بالخادم، حاول مجدداً.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const handleVerify = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!code.trim()) return
-    const found = findDiscount(code)
-    setEntry(found)
-    setStatus(getCodeStatus(found))
     setRedeemed(false)
+    void run(async () => {
+      try {
+        const found = await getDiscount(code)
+        setEntry(found)
+        setStatus(found.status)
+      } catch (err) {
+        setEntry(undefined)
+        setStatus(statusFromError(err))
+      }
+    })
   }
 
   const handleRedeem = () => {
     if (!entry) return
-    redeemDiscount(entry.code)
-    setEntry(findDiscount(entry.code))
-    setStatus('used')
-    setRedeemed(true)
+    void run(async () => {
+      try {
+        setEntry(await redeemDiscount(entry.code))
+        setStatus('used')
+        setRedeemed(true)
+      } catch (err) {
+        setStatus(statusFromError(err))
+      }
+    })
   }
 
   return (
@@ -51,14 +93,21 @@ export default function CodeVerifier() {
         />
         <button
           type="submit"
-          className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700"
+          disabled={loading}
+          className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700 disabled:opacity-70"
         >
           تحقق
         </button>
       </form>
 
+      {error && (
+        <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+
       {status && (
-        <div role="status" className={`rounded-2xl p-5 ${statusStyles[status].className}`}>
+        <div role="status" className={`rounded-2xl p-5 ${statusStyles[redeemed ? 'valid' : status].className}`}>
           <p className="text-lg font-bold">
             {redeemed ? '✅ تم تطبيق الخصم وتعليم الكود كمستعمل' : statusStyles[status].label}
           </p>
@@ -82,6 +131,7 @@ export default function CodeVerifier() {
             <button
               type="button"
               onClick={handleRedeem}
+              disabled={loading}
               className="mt-4 w-full rounded-full bg-mint px-6 py-3 font-bold text-white hover:opacity-90"
             >
               تطبيق الخصم (تعليمه كمستعمل)

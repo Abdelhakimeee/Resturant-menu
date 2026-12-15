@@ -1,10 +1,10 @@
 import { discountConfig } from '../../data/discount'
 import { restaurant } from '../../data/restaurant'
-import type { DiscountCode } from '../../types'
+import type { IssuedDiscount } from '../../types'
 import { formatDate } from '../../utils/formatDate'
 
 interface DiscountResultProps {
-  discount: DiscountCode
+  discount: IssuedDiscount
   rating: number
 }
 

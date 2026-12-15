@@ -24,5 +24,9 @@ export function validateReview(data: ReviewFormData): ReviewErrors {
     errors.email = 'البريد الإلكتروني غير صحيح (مثال: name@gmail.com).'
   }
 
+  if (!data.consent) {
+    errors.consent = 'المرجو الموافقة لنتمكن من إرسال كود الخصم.'
+  }
+
   return errors
 }
