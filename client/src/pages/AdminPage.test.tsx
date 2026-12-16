@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getCurrentStaff, login } from '../api/auth'
 import { ApiError } from '../api/client'
 import { getDiscount, redeemDiscount } from '../api/discounts'
@@ -90,16 +90,5 @@ describe('AdminPage', () => {
     await userEvent.type(await screen.findByLabelText('كود الخصم'), 'DN-7KQ2XM')
     await userEvent.click(screen.getByRole('button', { name: 'تحقق' }))
     expect(await screen.findByRole('heading', { name: 'دخول الموظفين' })).toBeInTheDocument()
-  })
-})
-
-describe('AdminPage in demo mode', () => {
-  afterEach(() => vi.unstubAllEnvs())
-
-  it('explains that staff tools need the server and does not call the API', async () => {
-    vi.stubEnv('VITE_DEMO_MODE', 'true')
-    renderPage()
-    expect(await screen.findByRole('heading', { name: 'نسخة تجريبية' })).toBeInTheDocument()
-    expect(getCurrentStaff).not.toHaveBeenCalled()
   })
 })

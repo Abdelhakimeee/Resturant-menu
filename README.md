@@ -114,8 +114,9 @@ Only the frontend is deployed (Vercel), as a demo. The API and database run loca
 
 In demo mode the site needs no API:
 
-- `/review` generates the discount code in the browser; one code per phone and email is enforced in that browser only
-- `/admin` shows a notice, since staff login and code checks need the API
+- `/review` generates the discount code in the browser; one code per phone and email
+- `/admin` uses a public demo account shown on the login page (`admin@darnakha.demo` / `demo1234`) and verifies the codes issued in the same browser
+- All demo data stays in the visitor's browser (localStorage); nothing is shared between visitors
 
 Run both apps locally (see [Getting Started](#getting-started)) for the full experience.
 

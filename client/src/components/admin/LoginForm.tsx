@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { login } from '../../api/auth'
 import { ApiError } from '../../api/client'
+import { DEMO_STAFF_LOGIN, isDemoMode } from '../../api/demo'
 import type { StaffMember } from '../../types'
 import FormField from '../ui/FormField'
 
@@ -32,6 +33,18 @@ export default function LoginForm({ onLogin }: { onLogin: (staff: StaffMember) =
   return (
     <form onSubmit={handleSubmit} className="grid gap-5">
       <h2 className="text-2xl font-extrabold text-brand-700">دخول الموظفين</h2>
+      {isDemoMode() && (
+        <div className="rounded-xl bg-brand-50 p-4 text-sm text-stone-700">
+          <p className="font-bold">نسخة تجريبية: جرّب بهذا الحساب</p>
+          <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+            <dt>البريد</dt>
+            <dd dir="ltr" className="text-end font-mono">{DEMO_STAFF_LOGIN.email}</dd>
+            <dt>كلمة المرور</dt>
+            <dd dir="ltr" className="text-end font-mono">{DEMO_STAFF_LOGIN.password}</dd>
+          </dl>
+          <p className="mt-2 text-xs text-stone-500">الأكواد التي تحصل عليها من صفحة التقييم في هذا المتصفح يمكنك التحقق منها هنا.</p>
+        </div>
+      )}
       <FormField
         label="البريد الإلكتروني"
         name="email"
