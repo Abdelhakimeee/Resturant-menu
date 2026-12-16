@@ -2,7 +2,7 @@
 
 A modern, Arabic-first (RTL) restaurant website with a digital menu, in-restaurant reviews that reward customers with a discount, and Google reviews via QR code.
 
-> **Status:** 🚧 Work in progress
+> **Status:** 🚧 Work in progress. The live site is a frontend-only demo; the API runs locally.
 
 ## Features
 
@@ -18,8 +18,8 @@ A modern, Arabic-first (RTL) restaurant website with a digital menu, in-restaura
 | Layer    | Technology                                            | Hosting       |
 |----------|-------------------------------------------------------|---------------|
 | Frontend | React · TypeScript · Vite · Tailwind CSS              | Vercel        |
-| Backend  | Node.js · Express · TypeScript · Zod                  | Render        |
-| Database | MongoDB (Mongoose)                                    | MongoDB Atlas |
+| Backend  | Node.js · Express · TypeScript · Zod                  | Local only    |
+| Database | MongoDB (Mongoose)                                    | Local only    |
 | Tests    | Vitest · Testing Library · Supertest · mongodb-memory-server |        |
 
 ## Project Structure
@@ -108,9 +108,16 @@ cd client && npm test     # UI tests
 
 ## Deployment
 
-1. **Database (MongoDB Atlas, free M0)**: create a cluster, a database user and allow network access from `0.0.0.0/0`. Copy the connection string.
-2. **Backend (Render web service)**: root directory `server`, build `npm ci --include=dev && npm run build`, start `npm start`. Environment variables: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN` (the Vercel URL), `TRUST_PROXY=2`. Then run `npm run create-staff` once with the production `MONGODB_URI`.
-3. **Frontend (Vercel)**: root directory `client`, framework Vite. No environment variables needed. In `client/vercel.json`, add a rewrite from `/api/(.*)` to `https://<render-service>.onrender.com/api/$1` before the SPA rewrite, so the login cookie stays first-party.
+Only the frontend is deployed (Vercel), as a demo. The API and database run locally.
+
+**Vercel**: import the repository, set the root directory to `client` (framework preset: Vite) and add the environment variable `VITE_DEMO_MODE=true`. `client/vercel.json` serves `index.html` for every route.
+
+In demo mode the site needs no API:
+
+- `/review` generates the discount code in the browser; one code per phone and email is enforced in that browser only
+- `/admin` shows a notice, since staff login and code checks need the API
+
+Run both apps locally (see [Getting Started](#getting-started)) for the full experience.
 
 ## Roadmap
 
@@ -121,4 +128,4 @@ cd client && npm test     # UI tests
 - [x] Review page with 10% discount code
 - [x] Staff page to verify and redeem codes
 - [x] API + database for reviews and discount codes, staff login
-- [ ] Deploy (MongoDB Atlas + Render + Vercel)
+- [ ] Deploy the frontend demo (Vercel)

@@ -41,10 +41,16 @@ export default function ReviewPage() {
 
   return (
     <>
-      <PageHeader
-        title="قيّم تجربتك"
-        subtitle={`شاركنا رأيك واحصل على خصم ${discountConfig.percent}% على زيارتك القادمة.`}
-      />
+      <PageHeader title="قيّم تجربتك">
+        <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-rattan" />
+        <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-50 px-5 py-3 text-lg font-extrabold text-ink shadow-xl shadow-black/25 ring-2 ring-white/40 ring-offset-2 ring-offset-brand-700 sm:text-xl">
+          <span aria-hidden="true">🎁</span>
+          خصم
+          <span className="text-2xl text-rattan sm:text-3xl">{discountConfig.percent}%</span>
+          على زيارتك القادمة
+        </p>
+        <p className="mt-3 text-base text-white/80">شاركنا رأيك في أقل من دقيقة</p>
+      </PageHeader>
       <Container className="py-10 sm:py-14">
         <div className="mx-auto max-w-xl rounded-3xl bg-white p-6 shadow-sm ring-1 ring-brand-100 sm:p-10">
           {result ? (
